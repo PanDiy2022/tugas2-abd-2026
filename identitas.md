@@ -1,9 +1,9 @@
 # Identitas Kelompok
 
-Nama Kelompok: [Nama Kelompok]
+|No|Nama Lengkap|NIM|Akun GitHub|
+|:-:|-|-|-|
+|1|FANDY ROHMAN SIFA AMINULLOH|202310370311241|@PanDiy2022|
+|2|PUTRA MAULANA RAHARDIYANTO|202310370311249|@putra1210|
 
-| No | Nama Lengkap | NIM | Akun GitHub |
-|:--:|--------------|-----|-------------|
-| 1 | NamaDepan NamaBelakang | 200510370311000 | @username1 |
-| 2 | NamaDepan NamaBelakang | 200510370311000 | @username2 |
-| 3 | NamaDepan NamaBelakang | 200510370311000 | @username3 |
+
+
