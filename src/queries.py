@@ -106,10 +106,16 @@ def _execute_to_polars(
 ) -> pl.DataFrame:
     """Helper konversi hasil kueri DuckDB ke Polars DataFrame lintas versi DuckDB."""
     cursor = con.execute(sql, params) if params else con.execute(sql)
-    try:
-        return cursor.pl()
-    except AttributeError:
-        return pl.from_arrow(cursor.fetch_arrow_table())
+    for method_name in ("to_arrow_table", "pl", "fetch_arrow_table"):
+        method = getattr(cursor, method_name, None)
+        if callable(method):
+            try:
+                res = method()
+                return res if isinstance(res, pl.DataFrame) else pl.from_arrow(res)
+            except Exception:
+                continue
+    cols = [desc[0] for desc in (cursor.description or [])]
+    return pl.DataFrame(cursor.fetchall(), schema=cols, orient="row")
 
 
 def _build_where_clause(
