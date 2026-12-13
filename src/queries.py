@@ -77,7 +77,7 @@ def prepare_dataset() -> Tuple[str, bool]:
                     END AS reviewCreatedVersion,
                     TIMESTAMP '2024-01-01 00:00:00'
                         + INTERVAL '1 day' * (i % 870)
-                        + INTERVAL '1 second' * (i % 86400) AS at,
+                        + INTERVAL '1 second' * (i % 86400) AS "at",
                     CASE
                         WHEN (i % 14) = 0 THEN 'Terima kasih atas masukan Anda, silakan perbarui ke versi terbaru.'
                         ELSE NULL
@@ -122,10 +122,10 @@ def _build_where_clause(
     params: list = []
 
     if start_date:
-        clauses.append("CAST(at AS DATE) >= CAST(? AS DATE)")
+        clauses.append('CAST("at" AS DATE) >= CAST(? AS DATE)')
         params.append(str(start_date))
     if end_date:
-        clauses.append("CAST(at AS DATE) <= CAST(? AS DATE)")
+        clauses.append('CAST("at" AS DATE) <= CAST(? AS DATE)')
         params.append(str(end_date))
     if scores:
         placeholders = ", ".join(["?"] * len(scores))
@@ -150,8 +150,8 @@ def query_filter_options(con: duckdb.DuckDBPyConnection, parquet_path: str) -> d
     date_row = con.execute(
         f"""
         SELECT
-            MIN(CAST(at AS DATE)) AS min_date,
-            MAX(CAST(at AS DATE)) AS max_date
+            MIN(CAST("at" AS DATE)) AS min_date,
+            MAX(CAST("at" AS DATE)) AS max_date
         FROM read_parquet('{parquet_path}');
         """
     ).fetchone()
@@ -260,7 +260,7 @@ def query_temporal_trends(
     )
     sql = f"""
         SELECT
-            date_trunc('{valid_interval}', CAST(at AS TIMESTAMP)) AS periode_waktu,
+            date_trunc('{valid_interval}', CAST("at" AS TIMESTAMP)) AS periode_waktu,
             COUNT(*) AS volume,
             ROUND(AVG(score), 2) AS rata_skor,
             COUNT(*) FILTER (WHERE score <= 2) AS ulasan_negatif,
@@ -360,13 +360,13 @@ def query_detail_reviews(
     keyword: str = "",
 ) -> pl.DataFrame:
     """Mengambil sampel ulasan detail terfilter untuk tabel eksplorasi."""
-    order_col = "thumbsUpCount DESC, at DESC" if sort_by == "thumbsUpCount" else "at DESC"
+    order_col = 'thumbsUpCount DESC, "at" DESC' if sort_by == "thumbsUpCount" else '"at" DESC'
     where_sql, params = _build_where_clause(
         start_date, end_date, scores, versions, min_thumbs, keyword
     )
     sql = f"""
         SELECT
-            CAST(at AS VARCHAR) AS waktu_ulasan,
+            CAST("at" AS VARCHAR) AS waktu_ulasan,
             userName AS pengguna,
             score AS rating,
             reviewCreatedVersion AS versi,
