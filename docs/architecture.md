@@ -2,7 +2,7 @@
 
 **Mata Kuliah:** Analisis Big Data  
 **Target Check-in:** Pertemuan 10 (Diumumkan Pertemuan 8, repositori dibagikan Pertemuan 9)  
-**Nama Tim:** [Tuliskan Nama Tim]  
+**Nama Tim:** [Fandy Rohman Sifa Aminulloh, Putra Maulana Rahardiyanto]  
 **Topik / Judul Produk Data:** [Contoh: Dashboard Pemantauan Cuaca Ekstrem dan Kualitas Udara Indonesia]  
 
 ---
