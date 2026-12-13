@@ -139,7 +139,7 @@ docker run -p 8501:8501 bigdata-dashboard
 ## Pernyataan Penggunaan AI (AI Disclosure Statement)
 
 Wajib diisi oleh seluruh kelompok:
-- **Apakah menggunakan AI (ChatGPT / Claude / GitHub Copilot / LLM lain)?** [Ya / Tidak]
-- **Jika Ya, sebutkan alat yang digunakan:** [Sebutkan alat]
-- **Komponen mana yang dibantu AI:** [Misal: saran kueri SQL window function, perbaikan CSS layout]
+- **Apakah menggunakan AI (ChatGPT / Claude / GitHub Copilot / LLM lain)?** Ya
+- **Jika Ya, sebutkan alat yang digunakan:** Gemini
+- **Komponen mana yang dibantu AI:** Penyusunan struktur kueri agregasi SQL DuckDB dan transformasi Polars (`src/queries.py`), perancangan tata letak antarmuka interaktif Streamlit dan grafik Plotly (`app.py`), penyesuaian izin container Docker (`Dockerfile`), perbaikan kompatibilitas CI/CD linter (`lint_check.yml`), serta penyusunan dokumentasi teknis.
 - **Komitmen Tim:** Seluruh anggota tim memahami sepenuhnya kode yang diserahkan dan bertanggung jawab penuh atas integritas serta fungsionalitas aplikasi saat evaluasi/presentasi.
