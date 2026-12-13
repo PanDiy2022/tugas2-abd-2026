@@ -104,9 +104,12 @@ def get_connection() -> duckdb.DuckDBPyConnection:
 def _execute_to_polars(
     con: duckdb.DuckDBPyConnection, sql: str, params: Optional[list] = None
 ) -> pl.DataFrame:
-    """Helper konversi hasil kueri DuckDB ke Polars DataFrame."""
+    """Helper konversi hasil kueri DuckDB ke Polars DataFrame lintas versi DuckDB."""
     cursor = con.execute(sql, params) if params else con.execute(sql)
-    return pl.from_arrow(cursor.arrow())
+    try:
+        return cursor.pl()
+    except AttributeError:
+        return pl.from_arrow(cursor.fetch_arrow_table())
 
 
 def _build_where_clause(
