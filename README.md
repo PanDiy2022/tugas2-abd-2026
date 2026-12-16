@@ -39,7 +39,7 @@ Identitas lengkap (nama, NIM, dan akun GitHub) tercantum pada [`identitas.md`](i
 
 - **Live Dashboard (HuggingFace Spaces):** https://huggingface.co/spaces/sifaaminulloh/dashboard-ulasan-whatsapp
 - **Direct Compute Runtime (Streamlit Community Cloud):** https://dashboard-ulasan-whatsapp-abd.streamlit.app
-- **Video Demo (3–5 Menit):** `[Isi Link YouTube / Google Drive Video Demo setelah direkam]`
+- **Video Demo (3–5 Menit):** https://www.youtube.com/watch?v=ByJfwnuNPnY
 
 > **Catatan Arsitektur Deployment:** Karena HuggingFace Spaces membatasi runtime container Docker khusus untuk paket berbayar (PRO), mesin komputasi Python/DuckDB/Polars dijalankan secara penuh di **Streamlit Community Cloud** dan diintegrasikan langsung ke dalam **HuggingFace Spaces** publik di atas agar dapat diakses tanpa kendala oleh pengguna maupun penguji.
 
